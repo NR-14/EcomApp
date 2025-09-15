@@ -9,7 +9,9 @@
             font-family: 'Arial', sans-serif;
             margin: 0;
             padding: 0;
-            background: #e9ecef;
+            /* Gradient background */
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5, #e8f5e9);
+            min-height: 100vh;
         }
         .container {
             display: flex;
@@ -19,17 +21,17 @@
             min-height: 100vh;
         }
         .header {
-            background: #dc3545;
+            background: #3f51b5; /* Indigo */
             color: white;
             padding: 20px;
             text-align: center;
             width: 100%;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
             z-index: 10;
         }
         .nav {
-            background: #c82333;
-            padding: 10px;
+            background: #283593; /* Deeper Indigo */
+            padding: 12px;
             text-align: center;
             width: 100%;
             margin-bottom: 20px;
@@ -42,56 +44,58 @@
             transition: background 0.3s, color 0.3s;
         }
         .nav a:hover {
-            background: #a71d2a;
+            background: #1a237e; /* Dark Navy */
             color: #fff;
             border-radius: 20px;
         }
         .card-container {
-            background: #ffffff;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.9); /* soft transparent white */
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
             width: 90%;
-            max-width: 550px;
-            padding: 25px;
+            max-width: 600px;
+            padding: 30px;
             margin-top: 20px;
-            margin-bottom: 40px; /* Add margin to the bottom */
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px); /* glass effect */
         }
         .capsule-form {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            border-radius: 30px;
+            background: #fdfdfd;
+            border: 1px solid #e0e0e0;
+            border-radius: 25px;
             padding: 20px;
             margin-bottom: 25px;
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
         .capsule-form:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(63, 81, 181, 0.2);
         }
         .form-group {
             margin-bottom: 15px;
         }
         .form-group label {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
             font-weight: 600;
-            color: #343a40;
+            color: #37474f; /* Dark gray */
         }
         .form-group input {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ced4da;
-            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid #b0bec5;
+            border-radius: 10px;
             box-sizing: border-box;
             font-size: 14px;
-            transition: border-color 0.3s;
+            transition: border-color 0.3s, box-shadow 0.3s;
         }
         .form-group input:focus {
-            border-color: #dc3545;
+            border-color: #3f51b5;
             outline: none;
+            box-shadow: 0 0 6px rgba(63, 81, 181, 0.3);
         }
         .btn {
-            background: #dc3545;
+            background: linear-gradient(135deg, #3f51b5, #5c6bc0);
             color: white;
             padding: 12px 25px;
             border: none;
@@ -99,24 +103,25 @@
             cursor: pointer;
             width: 100%;
             font-size: 16px;
+            font-weight: bold;
             transition: background 0.3s, transform 0.2s;
         }
         .btn:hover {
-            background: #c82333;
-            transform: scale(1.02);
+            background: linear-gradient(135deg, #283593, #3949ab);
+            transform: scale(1.05);
         }
         .error {
-            color: #721c24;
+            color: #b71c1c;
             text-align: center;
             margin-bottom: 15px;
             padding: 10px;
-            background: #f8d7da;
+            background: #ffcdd2;
             border-radius: 8px;
             font-weight: 500;
         }
         h2, h3 {
             text-align: center;
-            color: #343a40;
+            color: #2c3e50;
             margin-bottom: 20px;
             font-weight: 700;
         }

@@ -8,7 +8,7 @@ public class DBConnection {
     
     private static final String URL = "jdbc:mysql://localhost:3306/ecommerce";
     private static final String USERNAME = "root";
-    private static final String PASSWORD = "W7301@jqir#";
+    private static final String PASSWORD = "rudra@111";
     
     public static Connection getConnection() {
         Connection connection = null;

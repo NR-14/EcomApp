@@ -1,33 +1,140 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.sql.*, com.ecommerce.util.DBConnection"%>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
     <title>Products - E-Commerce Store</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
-        .header { background: #333; color: white; padding: 15px; text-align: center; }
-        .nav { background: #666; padding: 10px; text-align: center; }
-        .nav a { color: white; text-decoration: none; margin: 0 15px; }
-        .nav a:hover { text-decoration: underline; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
-        .product-card { border: 1px solid #ddd; padding: 15px; text-align: center; border-radius: 8px; background: #fff; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .product-card:hover { transform: scale(1.07); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
-        .product-card img { width: 100%; height: 200px; object-fit: contain; border-radius: 5px; background: #f9f9f9; padding: 10px; transition: transform 0.3s ease; }
-        .product-card:hover img { transform: scale(1.05); }
-        .product-card h3 { margin: 15px 0 10px 0; }
-        .product-card p { color: #666; margin: 5px 0; }
-        .price { font-size: 18px; font-weight: bold; color: #e74c3c; }
-        .btn { background: #007bff; color: white; padding: 8px 16px; text-decoration: none; border-radius: 5px; margin: 5px; display: inline-block; }
-        .btn:hover { background: #0056b3; }
-        .btn-cart { background: #28a745; }
-        .btn-cart:hover { background: #218838; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f4f8;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #007bff, #00c6ff);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav {
+            background: #222;
+            text-align: center;
+            padding: 12px 0;
+        }
+        .nav a {
+            color: white;
+            margin: 0 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .nav a:hover {
+            color: #00c6ff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #007bff;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background: #f9f9f9;
+            padding: 10px;
+        }
+
+        .product-card h3 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin: 10px 0 5px;
+        }
+
+        .product-card p {
+            font-size: 14px;
+            color: #555;
+            margin: 5px 0;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 8px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 18px;
+            margin: 5px 3px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-view {
+            background: linear-gradient(135deg, #17a2b8, #00c6ff);
+        }
+        .btn-view:hover {
+            background: linear-gradient(135deg, #138496, #00bcd4);
+        }
+
+        .btn-cart {
+            background: linear-gradient(135deg, #28a745, #7bed9f);
+        }
+        .btn-cart:hover {
+            background: linear-gradient(135deg, #218838, #2ecc71);
+        }
+
+        @media(max-width:500px){
+            .product-card img {
+                width: 120px;
+                height: 120px;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="header"><h1>Our Products</h1></div>
+
+    <div class="header">Our Products</div>
+
     <div class="nav">
         <a href="index.jsp">Home</a>
         <a href="products.jsp">Products</a>
@@ -53,7 +160,7 @@
                             <h3><%=rs.getString("name")%></h3>
                             <p><%=rs.getString("description")%></p>
                             <p class="price">₹<%=rs.getDouble("price")%></p>
-                            <a href="ProductController?action=view&id=<%=rs.getInt("id")%>" class="btn">View Details</a>
+                            <a href="ProductController?action=view&id=<%=rs.getInt("id")%>" class="btn btn-view">View</a>
                             <a href="CartController?action=add&productId=<%=rs.getInt("id")%>" class="btn btn-cart">Add to Cart</a>
                         </div>
             <%
@@ -68,5 +175,6 @@
             %>
         </div>
     </div>
+
 </body>
 </html>

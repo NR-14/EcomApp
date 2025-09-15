@@ -1,155 +1,158 @@
 package com.ecommerce.controller;
 
 import com.ecommerce.util.DBConnection;
+
 import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import javax.servlet.http.*;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 public class CartController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         String action = request.getParameter("action");
-        
+
         if ("add".equals(action)) {
             addToCart(request, response);
+        } else {
+            response.sendRedirect("products.jsp?error=InvalidAction");
         }
     }
-    
+
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         String action = request.getParameter("action");
-        
+
         if ("remove".equals(action)) {
             removeFromCart(request, response);
         } else if ("updateQuantity".equals(action)) {
             updateQuantity(request, response);
+        } else {
+            response.sendRedirect("cart.jsp?error=InvalidAction");
         }
     }
-    
-    private void addToCart(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        
-        HttpSession session = request.getSession();
-        Integer userId = (Integer) session.getAttribute("userId");
-        
+
+    // ================== HELPER ==================
+    private Integer getUserId(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        HttpSession session = request.getSession(false);
+        Integer userId = (session != null) ? (Integer) session.getAttribute("userId") : null;
+
         if (userId == null) {
-            response.sendRedirect("login.jsp");
-            return;
+            response.sendRedirect("login.jsp?error=PleaseLogin");
+            return null;
         }
-        
+        return userId;
+    }
+
+    // ================== ADD TO CART ==================
+    private void addToCart(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+
+        Integer userId = getUserId(request, response);
+        if (userId == null) return;
+
         String productId = request.getParameter("productId");
-        
-        Connection conn = null;
-        try {
-            conn = DBConnection.getConnection();
-            
-            // Check if item already in cart
+
+        try (Connection conn = DBConnection.getConnection()) {
+            // Check if item exists
             String checkSql = "SELECT quantity FROM cart WHERE user_id = ? AND product_id = ?";
-            PreparedStatement checkStmt = conn.prepareStatement(checkSql);
-            checkStmt.setInt(1, userId);
-            checkStmt.setString(2, productId);
-            
-            var rs = checkStmt.executeQuery();
-            
-            if (rs.next()) {
-                // Update quantity
-                String updateSql = "UPDATE cart SET quantity = quantity + 1 WHERE user_id = ? AND product_id = ?";
-                PreparedStatement updateStmt = conn.prepareStatement(updateSql);
-                updateStmt.setInt(1, userId);
-                updateStmt.setString(2, productId);
-                updateStmt.executeUpdate();
-            } else {
-                // Add new item
-                String insertSql = "INSERT INTO cart (user_id, product_id, quantity) VALUES (?, ?, 1)";
-                PreparedStatement insertStmt = conn.prepareStatement(insertSql);
-                insertStmt.setInt(1, userId);
-                insertStmt.setString(2, productId);
-                insertStmt.executeUpdate();
+            try (PreparedStatement checkStmt = conn.prepareStatement(checkSql)) {
+                checkStmt.setInt(1, userId);
+                checkStmt.setString(2, productId);
+
+                try (ResultSet rs = checkStmt.executeQuery()) {
+                    if (rs.next()) {
+                        // Increase quantity
+                        String updateSql = "UPDATE cart SET quantity = quantity + 1 WHERE user_id = ? AND product_id = ?";
+                        try (PreparedStatement updateStmt = conn.prepareStatement(updateSql)) {
+                            updateStmt.setInt(1, userId);
+                            updateStmt.setString(2, productId);
+                            updateStmt.executeUpdate();
+                        }
+                    } else {
+                        // Insert new item
+                        String insertSql = "INSERT INTO cart (user_id, product_id, quantity) VALUES (?, ?, 1)";
+                        try (PreparedStatement insertStmt = conn.prepareStatement(insertSql)) {
+                            insertStmt.setInt(1, userId);
+                            insertStmt.setString(2, productId);
+                            insertStmt.executeUpdate();
+                        }
+                    }
+                }
             }
-            
-            response.sendRedirect("cart.jsp");
-            
+            response.sendRedirect("cart.jsp?success=ItemAdded");
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendRedirect("products.jsp");
-        } finally {
-            DBConnection.closeConnection(conn);
+            response.sendRedirect("products.jsp?error=AddToCartFailed");
         }
     }
-    
+
+    // ================== REMOVE FROM CART ==================
     private void removeFromCart(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        
-        HttpSession session = request.getSession();
-        Integer userId = (Integer) session.getAttribute("userId");
-        
-        if (userId == null) {
-            response.sendRedirect("login.jsp");
-            return;
-        }
-        
+            throws IOException {
+
+        Integer userId = getUserId(request, response);
+        if (userId == null) return;
+
         String productId = request.getParameter("productId");
-        
-        Connection conn = null;
-        try {
-            conn = DBConnection.getConnection();
-            String sql = "DELETE FROM cart WHERE user_id = ? AND product_id = ?";
-            PreparedStatement stmt = conn.prepareStatement(sql);
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement("DELETE FROM cart WHERE user_id = ? AND product_id = ?")) {
+
             stmt.setInt(1, userId);
             stmt.setString(2, productId);
-            
             stmt.executeUpdate();
-            response.sendRedirect("cart.jsp");
-            
+
+            response.sendRedirect("cart.jsp?success=ItemRemoved");
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendRedirect("cart.jsp");
-        } finally {
-            DBConnection.closeConnection(conn);
+            response.sendRedirect("cart.jsp?error=RemoveFailed");
         }
     }
-    
+
+    // ================== UPDATE QUANTITY ==================
     private void updateQuantity(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        
-        HttpSession session = request.getSession();
-        Integer userId = (Integer) session.getAttribute("userId");
-        
-        if (userId == null) {
-            response.sendRedirect("login.jsp");
-            return;
-        }
-        
+            throws IOException {
+
+        Integer userId = getUserId(request, response);
+        if (userId == null) return;
+
         String productId = request.getParameter("productId");
-        String change = request.getParameter("change");
-        
-        Connection conn = null;
+        String changeStr = request.getParameter("change");
+
         try {
-            conn = DBConnection.getConnection();
-            String sql = "UPDATE cart SET quantity = quantity + ? WHERE user_id = ? AND product_id = ?";
-            PreparedStatement stmt = conn.prepareStatement(sql);
-            stmt.setString(1, change);
-            stmt.setInt(2, userId);
-            stmt.setString(3, productId);
-            
-            stmt.executeUpdate();
-            response.sendRedirect("cart.jsp");
-            
+            int change = Integer.parseInt(changeStr);
+
+            // Prevent negative or zero change
+            if (change == 0) {
+                response.sendRedirect("cart.jsp?error=InvalidQuantityChange");
+                return;
+            }
+
+            try (Connection conn = DBConnection.getConnection();
+                 PreparedStatement stmt = conn.prepareStatement(
+                         "UPDATE cart SET quantity = GREATEST(quantity + ?, 1) WHERE user_id = ? AND product_id = ?")) {
+
+                stmt.setInt(1, change);
+                stmt.setInt(2, userId);
+                stmt.setString(3, productId);
+                stmt.executeUpdate();
+
+                response.sendRedirect("cart.jsp?success=QuantityUpdated");
+            }
+        } catch (NumberFormatException e) {
+            e.printStackTrace();
+            response.sendRedirect("cart.jsp?error=InvalidNumber");
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendRedirect("cart.jsp");
-        } finally {
-            DBConnection.closeConnection(conn);
+            response.sendRedirect("cart.jsp?error=UpdateFailed");
         }
     }
 }

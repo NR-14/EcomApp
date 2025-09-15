@@ -5,21 +5,124 @@
 <head>
     <title>Shopping Cart</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
-        .header { background: #333; color: white; padding: 15px; text-align: center; }
-        .nav { background: #666; padding: 10px; text-align: center; }
-        .nav a { color: white; margin: 0 15px; text-decoration: none; }
-        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
-        .cart-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        .cart-table th, .cart-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-        .cart-table th { background: #f8f9fa; font-weight: bold; }
-        .cart-item img { width: 80px; height: 80px; object-fit: cover; }
-        .quantity-controls { display: flex; align-items: center; gap: 10px; }
-        .quantity-controls button { background: #007bff; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
-        .remove-btn { background: #dc3545; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 3px; }
-        .remove-btn:hover { background: #c82333; }
-        .cart-summary { background: #f8f9fa; padding: 20px; margin-top: 20px; border-radius: 5px; }
-        .total-price { font-size: 24px; font-weight: bold; color: #e74c3c; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #fdfbfb, #ebedee); /* soft background */
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6a11cb, #2575fc); /* purple → blue */
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav {
+            background: #00bcd4; /* teal */
+            padding: 10px;
+            text-align: center;
+        }
+        .nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .nav a:hover {
+            color: #ffeb3b; /* yellow hover */
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .cart-table th,
+        .cart-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        .cart-table th {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f); /* peach gradient */
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .quantity-controls button {
+            background: linear-gradient(135deg, #007bff, #00c6ff); /* blue gradient */
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+        .quantity-controls button:hover {
+            background: linear-gradient(135deg, #0056b3, #0088cc);
+            transform: scale(1.1);
+        }
+
+        .remove-btn {
+            background: linear-gradient(135deg, #dc3545, #ff6f61); /* red gradient */
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+        .remove-btn:hover {
+            background: linear-gradient(135deg, #c82333, #e63946);
+            transform: scale(1.05);
+        }
+
+        .cart-summary {
+            background: local; 
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            text-align: right;
+        }
+
+        .total-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
     </style>
 </head>
 <body>

@@ -8,21 +8,128 @@
 <head>
     <meta charset="UTF-8">
     <title>Checkout - E-Commerce Store</title>
-    <style>
-        body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
-        .container { max-width: 800px; margin: 40px auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        h1 { text-align: center; margin-bottom: 20px; }
-        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-        table, th, td { border: 1px solid #ddd; }
-        th, td { padding: 12px; text-align: center; }
-        th { background: #007bff; color: white; }
-        .total { font-weight: bold; }
-        .btn { display: block; width: 100%; padding: 12px; text-align: center; background: #28a745; color: white; text-decoration: none; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; }
-        .btn:hover { background: #218838; }
-        .form-row { margin-bottom: 12px; }
-        .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
-        label { display:block; margin-bottom:6px; font-weight:600; }
-    </style>
+  <style>
+    /* Global Styles */
+    body { 
+        font-family: 'Segoe UI', Tahoma, sans-serif; 
+        background: linear-gradient(120deg, #f0f4f8, #d9e2ec); 
+        margin: 0; 
+        padding: 0; 
+        color: #333;
+    }
+
+    /* Container */
+    .container { 
+        max-width: 850px; 
+        margin: 50px auto; 
+        background: #ffffff; 
+        padding: 30px 40px; 
+        border-radius: 12px; 
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1); 
+    }
+
+    /* Headings */
+    h1 { 
+        text-align: center; 
+        margin-bottom: 30px; 
+        font-size: 32px; 
+        color: #007bff; 
+        position: relative;
+    }
+    h1::after {
+        content: "";
+        display: block;
+        width: 100px;
+        height: 4px;
+        background: #00c6ff;
+        margin: 10px auto 0;
+        border-radius: 2px;
+    }
+
+    /* Table Styles */
+    table { 
+        width: 100%; 
+        border-collapse: collapse; 
+        margin-bottom: 25px; 
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    th, td { 
+        padding: 14px; 
+        text-align: center; 
+    }
+    th { 
+        background: linear-gradient(90deg, #007bff, #00c6ff); 
+        color: #fff; 
+        font-weight: 600;
+    }
+    td { 
+        background: #f8f9fa; 
+        transition: background 0.3s;
+    }
+    td:hover {
+        background: #e2f0ff;
+    }
+
+    /* Total row */
+    .total { 
+        font-weight: bold; 
+        color: #e74c3c;
+    }
+
+    /* Buttons */
+    .btn { 
+        display: block; 
+        width: 100%; 
+        padding: 14px; 
+        text-align: center; 
+        background: linear-gradient(135deg, #28a745, #20c997); 
+        color: white; 
+        text-decoration: none; 
+        font-size: 16px; 
+        border: none; 
+        border-radius: 8px; 
+        cursor: pointer; 
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(40,167,69,0.3);
+    }
+    .btn:hover { 
+        background: linear-gradient(135deg, #218838, #17a673); 
+        transform: scale(1.03);
+    }
+
+    /* Form rows */
+    .form-row { 
+        margin-bottom: 16px; 
+    }
+    .form-row input, 
+    .form-row select, 
+    .form-row textarea { 
+        width: 100%; 
+        padding: 10px; 
+        box-sizing: border-box; 
+        border: 1px solid #ccc; 
+        border-radius: 8px; 
+        transition: all 0.3s ease;
+    }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 8px rgba(0,123,255,0.2);
+        outline: none;
+    }
+
+    /* Labels */
+    label { 
+        display: block; 
+        margin-bottom: 6px; 
+        font-weight: 600; 
+        color: #495057;
+    }
+</style>
+
 </head>
 <body>
     <div class="container">
